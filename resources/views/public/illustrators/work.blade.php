@@ -9,15 +9,15 @@
     <div class="bg-navy pt-24 pb-4">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <nav class="flex items-center space-x-2 text-sm text-gray-400">
-                <a href="{{ route('home') }}" class="hover:text-gold transition-colors duration-300">Home</a>
+                <a href="{{ route('home', app()->getLocale()) }}" class="hover:text-gold transition-colors duration-300">{{ __('nav.home') }}</a>
                 <svg class="w-3 h-3 text-gray-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/>
                 </svg>
-                <a href="{{ route('illustrators.index') }}" class="hover:text-gold transition-colors duration-300">Illustrators</a>
+                <a href="{{ route('illustrators.index', app()->getLocale()) }}" class="hover:text-gold transition-colors duration-300">{{ __('nav.illustrators') }}</a>
                 <svg class="w-3 h-3 text-gray-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/>
                 </svg>
-                <a href="{{ route('illustrators.show', $illustrator->slug) }}" class="hover:text-gold transition-colors duration-300">{{ $illustrator->name }}</a>
+                <a href="{{ route('illustrators.show', [app()->getLocale(), $illustrator->slug]) }}" class="hover:text-gold transition-colors duration-300">{{ $illustrator->name }}</a>
                 <svg class="w-3 h-3 text-gray-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/>
                 </svg>
@@ -64,7 +64,7 @@
                 {{-- Artist Attribution --}}
                 <p class="text-gray-500 mb-10">
                     By
-                    <a href="{{ route('illustrators.show', $illustrator->slug) }}" class="text-gold hover:text-gold-dark transition-colors duration-300 font-medium">
+                    <a href="{{ route('illustrators.show', [app()->getLocale(), $illustrator->slug]) }}" class="text-gold hover:text-gold-dark transition-colors duration-300 font-medium">
                         {{ $illustrator->name }}
                     </a>
                 </p>
@@ -86,9 +86,9 @@
 
                 {{-- Section Header --}}
                 <div class="text-center mb-16 fade-in-up">
-                    <span class="inline-block text-gold text-sm font-semibold uppercase tracking-widest mb-4">Gallery</span>
+                    <span class="inline-block text-gold text-sm font-semibold uppercase tracking-widest mb-4">{{ __('public.gallery') }}</span>
                     <h2 class="font-display text-3xl lg:text-4xl text-navy font-bold">
-                        Artwork Collection
+                        {{ __('public.gallery') }}
                     </h2>
                     <div class="w-20 h-1 bg-gold mx-auto mt-8"></div>
                 </div>
@@ -140,7 +140,7 @@
                 <div class="text-center mb-16 fade-in-up">
                     <span class="inline-block text-gold text-sm font-semibold uppercase tracking-widest mb-4">More to Explore</span>
                     <h2 class="font-display text-3xl lg:text-4xl text-navy font-bold">
-                        Other Works by {{ $illustrator->name }}
+                        {{ __('public.other_works', ['name' => $illustrator->name]) }}
                     </h2>
                     <div class="w-20 h-1 bg-gold mx-auto mt-8"></div>
                 </div>
@@ -160,12 +160,12 @@
     {{-- Back to Illustrator --}}
     <section class="py-12 bg-gray-50 border-t border-gray-100">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <a href="{{ route('illustrators.show', $illustrator->slug) }}"
+            <a href="{{ route('illustrators.show', [app()->getLocale(), $illustrator->slug]) }}"
                class="inline-flex items-center text-navy hover:text-gold transition-colors duration-300 group">
                 <svg class="w-4 h-4 mr-2 transform group-hover:-translate-x-1 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 16l-4-4m0 0l4-4m-4 4h18"/>
                 </svg>
-                <span class="text-sm font-medium uppercase tracking-wider">Back to {{ $illustrator->name }}</span>
+                <span class="text-sm font-medium uppercase tracking-wider">{{ __('public.back_to_illustrator', ['name' => $illustrator->name]) }}</span>
             </a>
         </div>
     </section>

@@ -126,7 +126,7 @@
                 <div class="fade-in-up">
                     <span class="inline-block text-gold text-sm font-semibold uppercase tracking-widest mb-4">Discover</span>
                     <h2 class="font-display text-4xl lg:text-5xl text-navy font-bold leading-tight mb-8">
-                        About the Showcase
+                        {{ __('public.about_section_title') }}
                     </h2>
                     @if($about && $about->short_description)
                         <p class="text-gray-600 text-lg leading-relaxed mb-10">
@@ -137,9 +137,9 @@
                             A curated exhibition celebrating the finest contemporary illustration, where creativity meets artistic mastery.
                         </p>
                     @endif
-                    <a href="{{ route('about') }}"
+                    <a href="{{ route('about', app()->getLocale()) }}"
                        class="inline-flex items-center text-navy font-semibold text-sm uppercase tracking-wider hover:text-gold transition-colors duration-300 group">
-                        <span class="border-b-2 border-gold pb-1">Learn More</span>
+                        <span class="border-b-2 border-gold pb-1">{{ __('public.learn_more') }}</span>
                         <svg class="w-4 h-4 ml-3 transform group-hover:translate-x-2 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"/>
                         </svg>
@@ -178,7 +178,7 @@
                 <div class="text-center mb-16 fade-in-up">
                     <span class="inline-block text-gold text-sm font-semibold uppercase tracking-widest mb-4">Featured Artists</span>
                     <h2 class="font-display text-4xl lg:text-5xl text-navy font-bold">
-                        Meet Our Illustrators
+                        {{ __('public.featured_illustrators') }}
                     </h2>
                     <div class="w-20 h-1 bg-gold mx-auto mt-8"></div>
                 </div>
@@ -194,9 +194,9 @@
 
                 {{-- View All Link --}}
                 <div class="text-center mt-16 fade-in-up">
-                    <a href="{{ route('illustrators.index') }}"
+                    <a href="{{ route('illustrators.index', app()->getLocale()) }}"
                        class="inline-flex items-center px-10 py-4 border-2 border-navy text-navy font-semibold text-sm uppercase tracking-wider rounded-sm hover:bg-navy hover:text-white transition-all duration-300 group">
-                        View All Illustrators
+                        {{ __('public.view_all') }}
                         <svg class="w-4 h-4 ml-2 transform group-hover:translate-x-1 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"/>
                         </svg>
@@ -218,14 +218,14 @@
         {{-- Content --}}
         <div class="relative max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center fade-in-up">
             <h2 class="font-display text-4xl lg:text-6xl text-white font-bold mb-6">
-                Explore the Collection
+                {{ __('public.explore_collection') }}
             </h2>
             <p class="text-gray-400 text-lg mb-12 max-w-2xl mx-auto leading-relaxed">
-                Immerse yourself in a curated world of artistic expression, where every piece tells a story and every artist brings a unique perspective.
+                {{ __('public.explore_description') }}
             </p>
-            <a href="{{ route('illustrators.index') }}"
+            <a href="{{ route('illustrators.index', app()->getLocale()) }}"
                class="inline-flex items-center px-10 py-4 bg-gold text-navy font-semibold text-sm uppercase tracking-wider rounded-sm hover:bg-gold-light transition-all duration-300 group">
-                Browse Illustrators
+                {{ __('public.explore_now') }}
                 <svg class="w-4 h-4 ml-2 transform group-hover:translate-x-1 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"/>
                 </svg>

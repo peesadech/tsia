@@ -14,16 +14,26 @@ use App\Http\Controllers\HomeController;
 use App\Http\Controllers\IllustratorController;
 use App\Http\Controllers\PageController;
 
-// Public Routes
-Route::get('/', [HomeController::class, 'index'])->name('home');
-Route::get('/about', [PageController::class, 'about'])->name('about');
-Route::get('/concept', [PageController::class, 'concept'])->name('concept');
-Route::get('/illustrators', [IllustratorController::class, 'index'])->name('illustrators.index');
-Route::get('/illustrators/{illustrator:slug}', [IllustratorController::class, 'show'])->name('illustrators.show');
-Route::get('/illustrators/{illustrator:slug}/works/{workSlug}', [IllustratorController::class, 'work'])->name('illustrators.work');
-Route::get('/page/{page:slug}', [PageController::class, 'show'])->name('page.show');
+// Root redirect to default locale
+Route::get('/', function () {
+    return redirect('/' . (session('locale', config('app.locale', 'en'))));
+});
 
-// Admin Auth Routes
+// Public Routes with locale prefix
+Route::prefix('{locale}')
+    ->where(['locale' => 'en|th'])
+    ->middleware('set.locale')
+    ->group(function () {
+        Route::get('/', [HomeController::class, 'index'])->name('home');
+        Route::get('/about', [PageController::class, 'about'])->name('about');
+        Route::get('/concept', [PageController::class, 'concept'])->name('concept');
+        Route::get('/illustrators', [IllustratorController::class, 'index'])->name('illustrators.index');
+        Route::get('/illustrators/{illustrator:slug}', [IllustratorController::class, 'show'])->name('illustrators.show');
+        Route::get('/illustrators/{illustrator:slug}/works/{workSlug}', [IllustratorController::class, 'work'])->name('illustrators.work');
+        Route::get('/page/{page:slug}', [PageController::class, 'show'])->name('page.show');
+    });
+
+// Admin Auth Routes (no locale prefix)
 Route::prefix('admin')->name('admin.')->group(function () {
     Route::middleware('admin.guest')->group(function () {
         Route::get('login', [AuthController::class, 'showLogin'])->name('login');

@@ -18,18 +18,43 @@
             <h3 class="text-lg font-semibold text-gray-800 mb-4 pb-4 border-b border-gray-200">General</h3>
 
             <div class="space-y-4">
-                <div>
-                    <label for="site_name" class="block text-sm font-medium text-gray-700 mb-1">Site Name</label>
-                    <input type="text" name="site_name" id="site_name" value="{{ old('site_name', $settings['site_name'] ?? '') }}"
-                           class="w-full px-4 py-2 border border-gray-300 rounded-lg text-sm focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none @error('site_name') border-red-500 @enderror">
-                    @error('site_name') <p class="text-red-500 text-xs mt-1">{{ $message }}</p> @enderror
-                </div>
+                <div x-data="{ generalLangTab: 'en' }">
+                    <div class="flex gap-2 mb-4 border-b">
+                        <button type="button" @click="generalLangTab = 'en'" :class="generalLangTab === 'en' ? 'border-blue-500 text-blue-600' : 'border-transparent text-gray-500'" class="px-4 py-2 text-sm font-medium border-b-2 transition">English</button>
+                        <button type="button" @click="generalLangTab = 'th'" :class="generalLangTab === 'th' ? 'border-blue-500 text-blue-600' : 'border-transparent text-gray-500'" class="px-4 py-2 text-sm font-medium border-b-2 transition">ไทย</button>
+                    </div>
 
-                <div>
-                    <label for="site_description" class="block text-sm font-medium text-gray-700 mb-1">Site Description</label>
-                    <textarea name="site_description" id="site_description" rows="3"
-                              class="w-full px-4 py-2 border border-gray-300 rounded-lg text-sm focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none @error('site_description') border-red-500 @enderror">{{ old('site_description', $settings['site_description'] ?? '') }}</textarea>
-                    @error('site_description') <p class="text-red-500 text-xs mt-1">{{ $message }}</p> @enderror
+                    <div x-show="generalLangTab === 'en'" class="space-y-4">
+                        <div>
+                            <label for="site_name_en" class="block text-sm font-medium text-gray-700 mb-1">Site Name (EN)</label>
+                            <input type="text" name="site_name[en]" id="site_name_en" value="{{ old('site_name.en', $settings['site_name']['en'] ?? '') }}"
+                                   class="w-full px-4 py-2 border border-gray-300 rounded-lg text-sm focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none @error('site_name.en') border-red-500 @enderror">
+                            @error('site_name.en') <p class="text-red-500 text-xs mt-1">{{ $message }}</p> @enderror
+                        </div>
+
+                        <div>
+                            <label for="site_description_en" class="block text-sm font-medium text-gray-700 mb-1">Site Description (EN)</label>
+                            <textarea name="site_description[en]" id="site_description_en" rows="3"
+                                      class="w-full px-4 py-2 border border-gray-300 rounded-lg text-sm focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none @error('site_description.en') border-red-500 @enderror">{{ old('site_description.en', $settings['site_description']['en'] ?? '') }}</textarea>
+                            @error('site_description.en') <p class="text-red-500 text-xs mt-1">{{ $message }}</p> @enderror
+                        </div>
+                    </div>
+
+                    <div x-show="generalLangTab === 'th'" x-cloak class="space-y-4">
+                        <div>
+                            <label for="site_name_th" class="block text-sm font-medium text-gray-700 mb-1">Site Name (TH)</label>
+                            <input type="text" name="site_name[th]" id="site_name_th" value="{{ old('site_name.th', $settings['site_name']['th'] ?? '') }}"
+                                   class="w-full px-4 py-2 border border-gray-300 rounded-lg text-sm focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none @error('site_name.th') border-red-500 @enderror">
+                            @error('site_name.th') <p class="text-red-500 text-xs mt-1">{{ $message }}</p> @enderror
+                        </div>
+
+                        <div>
+                            <label for="site_description_th" class="block text-sm font-medium text-gray-700 mb-1">Site Description (TH)</label>
+                            <textarea name="site_description[th]" id="site_description_th" rows="3"
+                                      class="w-full px-4 py-2 border border-gray-300 rounded-lg text-sm focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none @error('site_description.th') border-red-500 @enderror">{{ old('site_description.th', $settings['site_description']['th'] ?? '') }}</textarea>
+                            @error('site_description.th') <p class="text-red-500 text-xs mt-1">{{ $message }}</p> @enderror
+                        </div>
+                    </div>
                 </div>
 
                 {{-- Logo --}}
@@ -130,18 +155,43 @@
             <h3 class="text-lg font-semibold text-gray-800 mb-4 pb-4 border-b border-gray-200">SEO</h3>
 
             <div class="space-y-4">
-                <div>
-                    <label for="meta_title" class="block text-sm font-medium text-gray-700 mb-1">Meta Title</label>
-                    <input type="text" name="meta_title" id="meta_title" value="{{ old('meta_title', $settings['meta_title'] ?? '') }}"
-                           class="w-full px-4 py-2 border border-gray-300 rounded-lg text-sm focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none @error('meta_title') border-red-500 @enderror">
-                    @error('meta_title') <p class="text-red-500 text-xs mt-1">{{ $message }}</p> @enderror
-                </div>
+                <div x-data="{ seoLangTab: 'en' }">
+                    <div class="flex gap-2 mb-4 border-b">
+                        <button type="button" @click="seoLangTab = 'en'" :class="seoLangTab === 'en' ? 'border-blue-500 text-blue-600' : 'border-transparent text-gray-500'" class="px-4 py-2 text-sm font-medium border-b-2 transition">English</button>
+                        <button type="button" @click="seoLangTab = 'th'" :class="seoLangTab === 'th' ? 'border-blue-500 text-blue-600' : 'border-transparent text-gray-500'" class="px-4 py-2 text-sm font-medium border-b-2 transition">ไทย</button>
+                    </div>
 
-                <div>
-                    <label for="meta_description" class="block text-sm font-medium text-gray-700 mb-1">Meta Description</label>
-                    <textarea name="meta_description" id="meta_description" rows="3"
-                              class="w-full px-4 py-2 border border-gray-300 rounded-lg text-sm focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none @error('meta_description') border-red-500 @enderror">{{ old('meta_description', $settings['meta_description'] ?? '') }}</textarea>
-                    @error('meta_description') <p class="text-red-500 text-xs mt-1">{{ $message }}</p> @enderror
+                    <div x-show="seoLangTab === 'en'" class="space-y-4">
+                        <div>
+                            <label for="meta_title_en" class="block text-sm font-medium text-gray-700 mb-1">Meta Title (EN)</label>
+                            <input type="text" name="meta_title[en]" id="meta_title_en" value="{{ old('meta_title.en', $settings['meta_title']['en'] ?? '') }}"
+                                   class="w-full px-4 py-2 border border-gray-300 rounded-lg text-sm focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none @error('meta_title.en') border-red-500 @enderror">
+                            @error('meta_title.en') <p class="text-red-500 text-xs mt-1">{{ $message }}</p> @enderror
+                        </div>
+
+                        <div>
+                            <label for="meta_description_en" class="block text-sm font-medium text-gray-700 mb-1">Meta Description (EN)</label>
+                            <textarea name="meta_description[en]" id="meta_description_en" rows="3"
+                                      class="w-full px-4 py-2 border border-gray-300 rounded-lg text-sm focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none @error('meta_description.en') border-red-500 @enderror">{{ old('meta_description.en', $settings['meta_description']['en'] ?? '') }}</textarea>
+                            @error('meta_description.en') <p class="text-red-500 text-xs mt-1">{{ $message }}</p> @enderror
+                        </div>
+                    </div>
+
+                    <div x-show="seoLangTab === 'th'" x-cloak class="space-y-4">
+                        <div>
+                            <label for="meta_title_th" class="block text-sm font-medium text-gray-700 mb-1">Meta Title (TH)</label>
+                            <input type="text" name="meta_title[th]" id="meta_title_th" value="{{ old('meta_title.th', $settings['meta_title']['th'] ?? '') }}"
+                                   class="w-full px-4 py-2 border border-gray-300 rounded-lg text-sm focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none @error('meta_title.th') border-red-500 @enderror">
+                            @error('meta_title.th') <p class="text-red-500 text-xs mt-1">{{ $message }}</p> @enderror
+                        </div>
+
+                        <div>
+                            <label for="meta_description_th" class="block text-sm font-medium text-gray-700 mb-1">Meta Description (TH)</label>
+                            <textarea name="meta_description[th]" id="meta_description_th" rows="3"
+                                      class="w-full px-4 py-2 border border-gray-300 rounded-lg text-sm focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none @error('meta_description.th') border-red-500 @enderror">{{ old('meta_description.th', $settings['meta_description']['th'] ?? '') }}</textarea>
+                            @error('meta_description.th') <p class="text-red-500 text-xs mt-1">{{ $message }}</p> @enderror
+                        </div>
+                    </div>
                 </div>
             </div>
         </div>

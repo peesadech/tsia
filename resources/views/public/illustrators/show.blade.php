@@ -111,7 +111,7 @@
                 <div class="text-center mb-16 fade-in-up">
                     <span class="inline-block text-gold text-sm font-semibold uppercase tracking-widest mb-4">Portfolio</span>
                     <h2 class="font-display text-4xl lg:text-5xl text-navy font-bold">
-                        Works by {{ $illustrator->name }}
+                        {{ __('public.works_by', ['name' => $illustrator->name]) }}
                     </h2>
                     <div class="w-20 h-1 bg-gold mx-auto mt-8"></div>
                 </div>
@@ -131,12 +131,12 @@
     {{-- Back Link --}}
     <section class="py-12 bg-white border-t border-gray-100">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <a href="{{ route('illustrators.index') }}"
+            <a href="{{ route('illustrators.index', app()->getLocale()) }}"
                class="inline-flex items-center text-navy hover:text-gold transition-colors duration-300 group">
                 <svg class="w-4 h-4 mr-2 transform group-hover:-translate-x-1 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 16l-4-4m0 0l4-4m-4 4h18"/>
                 </svg>
-                <span class="text-sm font-medium uppercase tracking-wider">Back to All Illustrators</span>
+                <span class="text-sm font-medium uppercase tracking-wider">{{ __('public.back_to_illustrators') }}</span>
             </a>
         </div>
     </section>

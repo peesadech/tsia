@@ -14,11 +14,19 @@ class IllustratorRequest extends FormRequest
     public function rules(): array
     {
         return [
-            'name' => ['required', 'string', 'max:255'],
+            'name' => ['required', 'array'],
+            'name.en' => ['required', 'string', 'max:255'],
+            'name.th' => ['nullable', 'string', 'max:255'],
             'slug' => ['nullable', 'string', 'max:255'],
-            'title' => ['nullable', 'string', 'max:255'],
-            'short_bio' => ['nullable', 'string', 'max:500'],
-            'full_bio' => ['nullable', 'string'],
+            'title' => ['nullable', 'array'],
+            'title.en' => ['nullable', 'string', 'max:255'],
+            'title.th' => ['nullable', 'string', 'max:255'],
+            'short_bio' => ['nullable', 'array'],
+            'short_bio.en' => ['nullable', 'string', 'max:500'],
+            'short_bio.th' => ['nullable', 'string', 'max:500'],
+            'full_bio' => ['nullable', 'array'],
+            'full_bio.en' => ['nullable', 'string'],
+            'full_bio.th' => ['nullable', 'string'],
             'profile_image' => ['nullable', 'image', 'max:2048'],
             'cover_image' => ['nullable', 'image', 'max:4096'],
             'website_url' => ['nullable', 'url', 'max:255'],

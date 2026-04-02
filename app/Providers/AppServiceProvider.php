@@ -26,5 +26,12 @@ class AppServiceProvider extends ServiceProvider
         } catch (\Exception $e) {
             // Table may not exist yet during migrations
         }
+
+        View::share('availableLocales', config('app.available_locales', ['en', 'th']));
+        View::share('currentLocale', app()->getLocale());
+
+        \Blade::directive('localizedRoute', function ($expression) {
+            return "<?php echo \\App\\Helpers\\LocaleHelper::localizedRoute({$expression}); ?>";
+        });
     }
 }

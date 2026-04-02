@@ -6,10 +6,13 @@ use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Str;
+use Spatie\Translatable\HasTranslations;
 
 class Page extends Model
 {
-    use HasFactory;
+    use HasFactory, HasTranslations;
+
+    public array $translatable = ['title', 'short_description', 'content', 'meta_title', 'meta_description'];
 
     protected $fillable = [
         'title',
@@ -35,7 +38,7 @@ class Page extends Model
     {
         static::creating(function (Page $page) {
             if (empty($page->slug)) {
-                $page->slug = Str::slug($page->title);
+                $page->slug = Str::slug($page->getTranslation('title', 'en'));
             }
         });
     }

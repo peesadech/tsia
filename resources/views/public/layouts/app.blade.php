@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" class="scroll-smooth">
+<html lang="{{ app()->getLocale() }}" class="scroll-smooth">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -84,7 +84,7 @@
             <div class="flex items-center justify-between h-20">
 
                 {{-- Logo / Site Name --}}
-                <a href="{{ route('home') }}" class="flex items-center space-x-3 group">
+                <a href="{{ route('home', app()->getLocale()) }}" class="flex items-center space-x-3 group">
                     @if($siteSettings->logo)
                         <img src="{{ Storage::url($siteSettings->logo) }}"
                              alt="{{ $siteSettings->site_name ?? 'TSIA' }}"
@@ -97,23 +97,56 @@
 
                 {{-- Desktop Navigation --}}
                 <div class="hidden md:flex items-center space-x-1">
-                    <a href="{{ route('home') }}"
+                    <a href="{{ route('home', app()->getLocale()) }}"
                        class="px-4 py-2 text-sm font-medium text-gray-300 hover:text-gold transition-colors duration-300 {{ request()->routeIs('home') ? 'text-gold' : '' }}">
-                        Home
+                        {{ __('nav.home') }}
                     </a>
-                    <a href="{{ route('about') }}"
+                    <a href="{{ route('about', app()->getLocale()) }}"
                        class="px-4 py-2 text-sm font-medium text-gray-300 hover:text-gold transition-colors duration-300 {{ request()->routeIs('about') ? 'text-gold' : '' }}">
-                        About
+                        {{ __('nav.about') }}
                     </a>
-                    <a href="{{ route('illustrators.index') }}"
+                    <a href="{{ route('illustrators.index', app()->getLocale()) }}"
                        class="px-4 py-2 text-sm font-medium text-gray-300 hover:text-gold transition-colors duration-300 {{ request()->routeIs('illustrators.*') ? 'text-gold' : '' }}">
-                        Illustrators
+                        {{ __('nav.illustrators') }}
                     </a>
-                    <a href="{{ route('concept') }}"
+                    <a href="{{ route('concept', app()->getLocale()) }}"
                        class="px-4 py-2 text-sm font-medium text-gray-300 hover:text-gold transition-colors duration-300 {{ request()->routeIs('concept') ? 'text-gold' : '' }}">
-                        Concept
+                        {{ __('nav.concept') }}
                     </a>
+
+                    {{-- Language Switcher (Desktop) --}}
+                    <div x-data="{ open: false }" class="relative ml-4">
+                        <button @click="open = !open" class="flex items-center gap-1 text-sm font-medium uppercase text-gray-300 hover:text-gold transition-colors duration-300">
+                            {{ app()->getLocale() }}
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+                        </button>
+                        <div x-show="open" @click.away="open = false" x-cloak class="absolute right-0 mt-2 w-32 bg-white rounded-lg shadow-lg py-1 z-50">
+                            @foreach(['en' => 'English', 'th' => 'ไทย'] as $code => $label)
+                                <a href="{{ \App\Helpers\LocaleHelper::switchUrl($code) }}"
+                                   class="block px-4 py-2 text-sm {{ app()->getLocale() === $code ? 'text-amber-600 font-bold' : 'text-gray-700' }} hover:bg-gray-100">
+                                    {{ $label }}
+                                </a>
+                            @endforeach
+                        </div>
+                    </div>
                 </div>
+
+                {{-- Language Switcher (Mobile) --}}
+                <div class="flex items-center gap-3 md:hidden">
+                    <div x-data="{ open: false }" class="relative">
+                        <button @click="open = !open" class="flex items-center gap-1 text-sm font-medium uppercase text-gray-300 hover:text-gold transition-colors duration-300">
+                            {{ app()->getLocale() }}
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+                        </button>
+                        <div x-show="open" @click.away="open = false" x-cloak class="absolute right-0 mt-2 w-32 bg-white rounded-lg shadow-lg py-1 z-50">
+                            @foreach(['en' => 'English', 'th' => 'ไทย'] as $code => $label)
+                                <a href="{{ \App\Helpers\LocaleHelper::switchUrl($code) }}"
+                                   class="block px-4 py-2 text-sm {{ app()->getLocale() === $code ? 'text-amber-600 font-bold' : 'text-gray-700' }} hover:bg-gray-100">
+                                    {{ $label }}
+                                </a>
+                            @endforeach
+                        </div>
+                    </div>
 
                 {{-- Mobile Menu Button --}}
                 <button @click="mobileMenu = !mobileMenu"
@@ -126,6 +159,7 @@
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
                     </svg>
                 </button>
+                </div>
             </div>
         </div>
 
@@ -140,21 +174,21 @@
              x-transition:leave-end="opacity-0 -translate-y-4"
              class="md:hidden bg-navy-light border-t border-white/10">
             <div class="px-4 py-6 space-y-2">
-                <a href="{{ route('home') }}"
+                <a href="{{ route('home', app()->getLocale()) }}"
                    class="block px-4 py-3 text-gray-300 hover:text-gold hover:bg-white/5 rounded-lg transition-all duration-300 {{ request()->routeIs('home') ? 'text-gold bg-white/5' : '' }}">
-                    Home
+                    {{ __('nav.home') }}
                 </a>
-                <a href="{{ route('about') }}"
+                <a href="{{ route('about', app()->getLocale()) }}"
                    class="block px-4 py-3 text-gray-300 hover:text-gold hover:bg-white/5 rounded-lg transition-all duration-300 {{ request()->routeIs('about') ? 'text-gold bg-white/5' : '' }}">
-                    About
+                    {{ __('nav.about') }}
                 </a>
-                <a href="{{ route('illustrators.index') }}"
+                <a href="{{ route('illustrators.index', app()->getLocale()) }}"
                    class="block px-4 py-3 text-gray-300 hover:text-gold hover:bg-white/5 rounded-lg transition-all duration-300 {{ request()->routeIs('illustrators.*') ? 'text-gold bg-white/5' : '' }}">
-                    Illustrators
+                    {{ __('nav.illustrators') }}
                 </a>
-                <a href="{{ route('concept') }}"
+                <a href="{{ route('concept', app()->getLocale()) }}"
                    class="block px-4 py-3 text-gray-300 hover:text-gold hover:bg-white/5 rounded-lg transition-all duration-300 {{ request()->routeIs('concept') ? 'text-gold bg-white/5' : '' }}">
-                    Concept
+                    {{ __('nav.concept') }}
                 </a>
             </div>
         </div>
@@ -174,7 +208,7 @@
 
                 {{-- Brand --}}
                 <div class="lg:col-span-1">
-                    <a href="{{ route('home') }}" class="inline-block mb-4">
+                    <a href="{{ route('home', app()->getLocale()) }}" class="inline-block mb-4">
                         <span class="text-white font-display text-2xl font-bold">{{ $siteSettings->site_name ?? 'TSIA' }}</span>
                     </a>
                     <p class="text-sm leading-relaxed">
@@ -184,18 +218,18 @@
 
                 {{-- Quick Links --}}
                 <div>
-                    <h4 class="text-white font-semibold text-sm uppercase tracking-wider mb-6">Quick Links</h4>
+                    <h4 class="text-white font-semibold text-sm uppercase tracking-wider mb-6">{{ __('public.quick_links') }}</h4>
                     <ul class="space-y-3">
-                        <li><a href="{{ route('home') }}" class="text-sm hover:text-gold transition-colors duration-300">Home</a></li>
-                        <li><a href="{{ route('about') }}" class="text-sm hover:text-gold transition-colors duration-300">About</a></li>
-                        <li><a href="{{ route('illustrators.index') }}" class="text-sm hover:text-gold transition-colors duration-300">Illustrators</a></li>
-                        <li><a href="{{ route('concept') }}" class="text-sm hover:text-gold transition-colors duration-300">Concept</a></li>
+                        <li><a href="{{ route('home', app()->getLocale()) }}" class="text-sm hover:text-gold transition-colors duration-300">{{ __('nav.home') }}</a></li>
+                        <li><a href="{{ route('about', app()->getLocale()) }}" class="text-sm hover:text-gold transition-colors duration-300">{{ __('nav.about') }}</a></li>
+                        <li><a href="{{ route('illustrators.index', app()->getLocale()) }}" class="text-sm hover:text-gold transition-colors duration-300">{{ __('nav.illustrators') }}</a></li>
+                        <li><a href="{{ route('concept', app()->getLocale()) }}" class="text-sm hover:text-gold transition-colors duration-300">{{ __('nav.concept') }}</a></li>
                     </ul>
                 </div>
 
                 {{-- Contact --}}
                 <div>
-                    <h4 class="text-white font-semibold text-sm uppercase tracking-wider mb-6">Contact</h4>
+                    <h4 class="text-white font-semibold text-sm uppercase tracking-wider mb-6">{{ __('public.contact_us') }}</h4>
                     <ul class="space-y-3">
                         @if($siteSettings->contact_email)
                             <li class="flex items-center space-x-3">
@@ -222,7 +256,7 @@
 
                 {{-- Social --}}
                 <div>
-                    <h4 class="text-white font-semibold text-sm uppercase tracking-wider mb-6">Follow Us</h4>
+                    <h4 class="text-white font-semibold text-sm uppercase tracking-wider mb-6">{{ __('public.follow_us') }}</h4>
                     <div class="flex space-x-4">
                         @if($siteSettings->facebook_url)
                             <a href="{{ $siteSettings->facebook_url }}" target="_blank" rel="noopener noreferrer"
@@ -255,7 +289,7 @@
             {{-- Bottom Bar --}}
             <div class="border-t border-white/10 py-6 flex flex-col sm:flex-row items-center justify-between gap-4">
                 <p class="text-xs text-gray-500">
-                    &copy; {{ date('Y') }} {{ $siteSettings->site_name ?? 'TSIA' }}. All rights reserved.
+                    &copy; {{ date('Y') }} {{ $siteSettings->site_name ?? 'TSIA' }}. {{ __('public.all_rights_reserved') }}
                 </p>
                 <p class="text-xs text-gray-600">
                     Crafted with care

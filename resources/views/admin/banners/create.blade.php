@@ -12,18 +12,60 @@
     <form method="POST" action="{{ route('admin.banners.store') }}" enctype="multipart/form-data" class="bg-white rounded-xl shadow-sm border border-gray-200 p-6 space-y-6">
         @csrf
 
-        <div>
-            <label for="title" class="block text-sm font-medium text-gray-700 mb-1">Title</label>
-            <input type="text" name="title" id="title" value="{{ old('title') }}"
-                   class="w-full px-4 py-2 border border-gray-300 rounded-lg text-sm focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none @error('title') border-red-500 @enderror">
-            @error('title') <p class="text-red-500 text-xs mt-1">{{ $message }}</p> @enderror
-        </div>
+        {{-- Translatable Fields --}}
+        <div x-data="{ langTab: 'en' }" class="mb-6">
+            <div class="flex gap-2 mb-4 border-b">
+                <button type="button" @click="langTab = 'en'" :class="langTab === 'en' ? 'border-blue-500 text-blue-600' : 'border-transparent text-gray-500'" class="px-4 py-2 text-sm font-medium border-b-2 transition">English</button>
+                <button type="button" @click="langTab = 'th'" :class="langTab === 'th' ? 'border-blue-500 text-blue-600' : 'border-transparent text-gray-500'" class="px-4 py-2 text-sm font-medium border-b-2 transition">ไทย</button>
+            </div>
 
-        <div>
-            <label for="subtitle" class="block text-sm font-medium text-gray-700 mb-1">Subtitle</label>
-            <input type="text" name="subtitle" id="subtitle" value="{{ old('subtitle') }}"
-                   class="w-full px-4 py-2 border border-gray-300 rounded-lg text-sm focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none @error('subtitle') border-red-500 @enderror">
-            @error('subtitle') <p class="text-red-500 text-xs mt-1">{{ $message }}</p> @enderror
+            {{-- English fields --}}
+            <div x-show="langTab === 'en'" class="space-y-4">
+                <div>
+                    <label for="title_en" class="block text-sm font-medium text-gray-700 mb-1">Title (EN)</label>
+                    <input type="text" name="title[en]" id="title_en" value="{{ old('title.en', '') }}"
+                           class="w-full px-4 py-2 border border-gray-300 rounded-lg text-sm focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none @error('title.en') border-red-500 @enderror">
+                    @error('title.en') <p class="text-red-500 text-xs mt-1">{{ $message }}</p> @enderror
+                </div>
+
+                <div>
+                    <label for="subtitle_en" class="block text-sm font-medium text-gray-700 mb-1">Subtitle (EN)</label>
+                    <input type="text" name="subtitle[en]" id="subtitle_en" value="{{ old('subtitle.en', '') }}"
+                           class="w-full px-4 py-2 border border-gray-300 rounded-lg text-sm focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none @error('subtitle.en') border-red-500 @enderror">
+                    @error('subtitle.en') <p class="text-red-500 text-xs mt-1">{{ $message }}</p> @enderror
+                </div>
+
+                <div>
+                    <label for="button_text_en" class="block text-sm font-medium text-gray-700 mb-1">Button Text (EN)</label>
+                    <input type="text" name="button_text[en]" id="button_text_en" value="{{ old('button_text.en', '') }}" placeholder="Learn More"
+                           class="w-full px-4 py-2 border border-gray-300 rounded-lg text-sm focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none @error('button_text.en') border-red-500 @enderror">
+                    @error('button_text.en') <p class="text-red-500 text-xs mt-1">{{ $message }}</p> @enderror
+                </div>
+            </div>
+
+            {{-- Thai fields --}}
+            <div x-show="langTab === 'th'" x-cloak class="space-y-4">
+                <div>
+                    <label for="title_th" class="block text-sm font-medium text-gray-700 mb-1">Title (TH)</label>
+                    <input type="text" name="title[th]" id="title_th" value="{{ old('title.th', '') }}"
+                           class="w-full px-4 py-2 border border-gray-300 rounded-lg text-sm focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none @error('title.th') border-red-500 @enderror">
+                    @error('title.th') <p class="text-red-500 text-xs mt-1">{{ $message }}</p> @enderror
+                </div>
+
+                <div>
+                    <label for="subtitle_th" class="block text-sm font-medium text-gray-700 mb-1">Subtitle (TH)</label>
+                    <input type="text" name="subtitle[th]" id="subtitle_th" value="{{ old('subtitle.th', '') }}"
+                           class="w-full px-4 py-2 border border-gray-300 rounded-lg text-sm focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none @error('subtitle.th') border-red-500 @enderror">
+                    @error('subtitle.th') <p class="text-red-500 text-xs mt-1">{{ $message }}</p> @enderror
+                </div>
+
+                <div>
+                    <label for="button_text_th" class="block text-sm font-medium text-gray-700 mb-1">Button Text (TH)</label>
+                    <input type="text" name="button_text[th]" id="button_text_th" value="{{ old('button_text.th', '') }}"
+                           class="w-full px-4 py-2 border border-gray-300 rounded-lg text-sm focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none @error('button_text.th') border-red-500 @enderror">
+                    @error('button_text.th') <p class="text-red-500 text-xs mt-1">{{ $message }}</p> @enderror
+                </div>
+            </div>
         </div>
 
         <div>
@@ -31,13 +73,6 @@
             <input type="url" name="button_link" id="button_link" value="{{ old('button_link') }}" placeholder="https://"
                    class="w-full px-4 py-2 border border-gray-300 rounded-lg text-sm focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none @error('button_link') border-red-500 @enderror">
             @error('button_link') <p class="text-red-500 text-xs mt-1">{{ $message }}</p> @enderror
-        </div>
-
-        <div>
-            <label for="button_text" class="block text-sm font-medium text-gray-700 mb-1">Button Text</label>
-            <input type="text" name="button_text" id="button_text" value="{{ old('button_text') }}" placeholder="Learn More"
-                   class="w-full px-4 py-2 border border-gray-300 rounded-lg text-sm focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none @error('button_text') border-red-500 @enderror">
-            @error('button_text') <p class="text-red-500 text-xs mt-1">{{ $message }}</p> @enderror
         </div>
 
         {{-- Desktop Image --}}

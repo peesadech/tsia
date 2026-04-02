@@ -1,6 +1,6 @@
 @props(['work', 'illustrator'])
 
-<a href="{{ route('illustrators.work', [$illustrator->slug, $work->slug]) }}"
+<a href="{{ route('illustrators.work', [app()->getLocale(), $illustrator->slug, $work->slug]) }}"
    class="group block bg-white rounded-sm overflow-hidden shadow-sm hover:shadow-xl transition-all duration-500 transform hover:-translate-y-2">
 
     {{-- Cover Image --}}

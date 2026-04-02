@@ -1,6 +1,6 @@
 @props(['illustrator'])
 
-<a href="{{ route('illustrators.show', $illustrator->slug) }}"
+<a href="{{ route('illustrators.show', [app()->getLocale(), $illustrator->slug]) }}"
    class="group block bg-white rounded-sm overflow-hidden shadow-sm hover:shadow-xl transition-all duration-500 transform hover:-translate-y-2">
 
     {{-- Profile Image --}}
@@ -45,7 +45,7 @@
 
         {{-- View Profile Link --}}
         <div class="mt-4 flex items-center text-navy text-xs font-semibold uppercase tracking-wider group-hover:text-gold transition-colors duration-300">
-            <span>View Profile</span>
+            <span>{{ __('public.view_profile') }}</span>
             <svg class="w-3 h-3 ml-1.5 transform group-hover:translate-x-1 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"/>
             </svg>

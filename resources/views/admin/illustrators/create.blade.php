@@ -12,42 +12,82 @@
     <form method="POST" action="{{ route('admin.illustrators.store') }}" enctype="multipart/form-data" class="bg-white rounded-xl shadow-sm border border-gray-200 p-6 space-y-6">
         @csrf
 
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-            <div>
-                <label for="name" class="block text-sm font-medium text-gray-700 mb-1">Name <span class="text-red-500">*</span></label>
-                <input type="text" name="name" id="name" value="{{ old('name') }}" required
-                       class="w-full px-4 py-2 border border-gray-300 rounded-lg text-sm focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none @error('name') border-red-500 @enderror">
-                @error('name') <p class="text-red-500 text-xs mt-1">{{ $message }}</p> @enderror
+        {{-- Translatable Fields --}}
+        <div x-data="{ langTab: 'en' }" class="mb-6">
+            <div class="flex gap-2 mb-4 border-b">
+                <button type="button" @click="langTab = 'en'" :class="langTab === 'en' ? 'border-blue-500 text-blue-600' : 'border-transparent text-gray-500'" class="px-4 py-2 text-sm font-medium border-b-2 transition">English</button>
+                <button type="button" @click="langTab = 'th'" :class="langTab === 'th' ? 'border-blue-500 text-blue-600' : 'border-transparent text-gray-500'" class="px-4 py-2 text-sm font-medium border-b-2 transition">ไทย</button>
             </div>
 
-            <div>
-                <label for="slug" class="block text-sm font-medium text-gray-700 mb-1">Slug</label>
-                <input type="text" name="slug" id="slug" value="{{ old('slug') }}"
-                       class="w-full px-4 py-2 border border-gray-300 rounded-lg text-sm focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none @error('slug') border-red-500 @enderror"
-                       placeholder="Auto-generated if empty">
-                @error('slug') <p class="text-red-500 text-xs mt-1">{{ $message }}</p> @enderror
+            {{-- English fields --}}
+            <div x-show="langTab === 'en'" class="space-y-4">
+                <div>
+                    <label for="name_en" class="block text-sm font-medium text-gray-700 mb-1">Name (EN) <span class="text-red-500">*</span></label>
+                    <input type="text" name="name[en]" id="name_en" value="{{ old('name.en', '') }}" required
+                           class="w-full px-4 py-2 border border-gray-300 rounded-lg text-sm focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none @error('name.en') border-red-500 @enderror">
+                    @error('name.en') <p class="text-red-500 text-xs mt-1">{{ $message }}</p> @enderror
+                </div>
+
+                <div>
+                    <label for="title_en" class="block text-sm font-medium text-gray-700 mb-1">Title (EN)</label>
+                    <input type="text" name="title[en]" id="title_en" value="{{ old('title.en', '') }}"
+                           class="w-full px-4 py-2 border border-gray-300 rounded-lg text-sm focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none @error('title.en') border-red-500 @enderror">
+                    @error('title.en') <p class="text-red-500 text-xs mt-1">{{ $message }}</p> @enderror
+                </div>
+
+                <div>
+                    <label for="short_bio_en" class="block text-sm font-medium text-gray-700 mb-1">Short Bio (EN)</label>
+                    <textarea name="short_bio[en]" id="short_bio_en" rows="3"
+                              class="w-full px-4 py-2 border border-gray-300 rounded-lg text-sm focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none @error('short_bio.en') border-red-500 @enderror">{{ old('short_bio.en', '') }}</textarea>
+                    @error('short_bio.en') <p class="text-red-500 text-xs mt-1">{{ $message }}</p> @enderror
+                </div>
+
+                <div>
+                    <label for="full_bio_en" class="block text-sm font-medium text-gray-700 mb-1">Full Bio (EN)</label>
+                    <textarea name="full_bio[en]" id="full_bio_en" rows="6"
+                              class="w-full px-4 py-2 border border-gray-300 rounded-lg text-sm focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none @error('full_bio.en') border-red-500 @enderror">{{ old('full_bio.en', '') }}</textarea>
+                    @error('full_bio.en') <p class="text-red-500 text-xs mt-1">{{ $message }}</p> @enderror
+                </div>
+            </div>
+
+            {{-- Thai fields --}}
+            <div x-show="langTab === 'th'" x-cloak class="space-y-4">
+                <div>
+                    <label for="name_th" class="block text-sm font-medium text-gray-700 mb-1">Name (TH)</label>
+                    <input type="text" name="name[th]" id="name_th" value="{{ old('name.th', '') }}"
+                           class="w-full px-4 py-2 border border-gray-300 rounded-lg text-sm focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none @error('name.th') border-red-500 @enderror">
+                    @error('name.th') <p class="text-red-500 text-xs mt-1">{{ $message }}</p> @enderror
+                </div>
+
+                <div>
+                    <label for="title_th" class="block text-sm font-medium text-gray-700 mb-1">Title (TH)</label>
+                    <input type="text" name="title[th]" id="title_th" value="{{ old('title.th', '') }}"
+                           class="w-full px-4 py-2 border border-gray-300 rounded-lg text-sm focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none @error('title.th') border-red-500 @enderror">
+                    @error('title.th') <p class="text-red-500 text-xs mt-1">{{ $message }}</p> @enderror
+                </div>
+
+                <div>
+                    <label for="short_bio_th" class="block text-sm font-medium text-gray-700 mb-1">Short Bio (TH)</label>
+                    <textarea name="short_bio[th]" id="short_bio_th" rows="3"
+                              class="w-full px-4 py-2 border border-gray-300 rounded-lg text-sm focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none @error('short_bio.th') border-red-500 @enderror">{{ old('short_bio.th', '') }}</textarea>
+                    @error('short_bio.th') <p class="text-red-500 text-xs mt-1">{{ $message }}</p> @enderror
+                </div>
+
+                <div>
+                    <label for="full_bio_th" class="block text-sm font-medium text-gray-700 mb-1">Full Bio (TH)</label>
+                    <textarea name="full_bio[th]" id="full_bio_th" rows="6"
+                              class="w-full px-4 py-2 border border-gray-300 rounded-lg text-sm focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none @error('full_bio.th') border-red-500 @enderror">{{ old('full_bio.th', '') }}</textarea>
+                    @error('full_bio.th') <p class="text-red-500 text-xs mt-1">{{ $message }}</p> @enderror
+                </div>
             </div>
         </div>
 
         <div>
-            <label for="title" class="block text-sm font-medium text-gray-700 mb-1">Title</label>
-            <input type="text" name="title" id="title" value="{{ old('title') }}"
-                   class="w-full px-4 py-2 border border-gray-300 rounded-lg text-sm focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none @error('title') border-red-500 @enderror">
-            @error('title') <p class="text-red-500 text-xs mt-1">{{ $message }}</p> @enderror
-        </div>
-
-        <div>
-            <label for="short_bio" class="block text-sm font-medium text-gray-700 mb-1">Short Bio</label>
-            <textarea name="short_bio" id="short_bio" rows="3"
-                      class="w-full px-4 py-2 border border-gray-300 rounded-lg text-sm focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none @error('short_bio') border-red-500 @enderror">{{ old('short_bio') }}</textarea>
-            @error('short_bio') <p class="text-red-500 text-xs mt-1">{{ $message }}</p> @enderror
-        </div>
-
-        <div>
-            <label for="full_bio" class="block text-sm font-medium text-gray-700 mb-1">Full Bio</label>
-            <textarea name="full_bio" id="full_bio" rows="6"
-                      class="w-full px-4 py-2 border border-gray-300 rounded-lg text-sm focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none @error('full_bio') border-red-500 @enderror">{{ old('full_bio') }}</textarea>
-            @error('full_bio') <p class="text-red-500 text-xs mt-1">{{ $message }}</p> @enderror
+            <label for="slug" class="block text-sm font-medium text-gray-700 mb-1">Slug</label>
+            <input type="text" name="slug" id="slug" value="{{ old('slug') }}"
+                   class="w-full px-4 py-2 border border-gray-300 rounded-lg text-sm focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none @error('slug') border-red-500 @enderror"
+                   placeholder="Auto-generated if empty">
+            @error('slug') <p class="text-red-500 text-xs mt-1">{{ $message }}</p> @enderror
         </div>
 
         {{-- Profile Image --}}

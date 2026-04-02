@@ -15,13 +15,6 @@
 
         <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
             <div>
-                <label for="title" class="block text-sm font-medium text-gray-700 mb-1">Title <span class="text-red-500">*</span></label>
-                <input type="text" name="title" id="title" value="{{ old('title', $page->title) }}" required
-                       class="w-full px-4 py-2 border border-gray-300 rounded-lg text-sm focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none @error('title') border-red-500 @enderror">
-                @error('title') <p class="text-red-500 text-xs mt-1">{{ $message }}</p> @enderror
-            </div>
-
-            <div>
                 <label for="type" class="block text-sm font-medium text-gray-700 mb-1">Type <span class="text-red-500">*</span></label>
                 <select name="type" id="type" required
                         class="w-full px-4 py-2 border border-gray-300 rounded-lg text-sm focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none @error('type') border-red-500 @enderror">
@@ -34,27 +27,69 @@
                 </select>
                 @error('type') <p class="text-red-500 text-xs mt-1">{{ $message }}</p> @enderror
             </div>
+
+            <div>
+                <label for="slug" class="block text-sm font-medium text-gray-700 mb-1">Slug</label>
+                <input type="text" name="slug" id="slug" value="{{ old('slug', $page->slug) }}"
+                       class="w-full px-4 py-2 border border-gray-300 rounded-lg text-sm focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none @error('slug') border-red-500 @enderror">
+                @error('slug') <p class="text-red-500 text-xs mt-1">{{ $message }}</p> @enderror
+            </div>
         </div>
 
-        <div>
-            <label for="slug" class="block text-sm font-medium text-gray-700 mb-1">Slug</label>
-            <input type="text" name="slug" id="slug" value="{{ old('slug', $page->slug) }}"
-                   class="w-full px-4 py-2 border border-gray-300 rounded-lg text-sm focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none @error('slug') border-red-500 @enderror">
-            @error('slug') <p class="text-red-500 text-xs mt-1">{{ $message }}</p> @enderror
-        </div>
+        {{-- Translatable Fields --}}
+        <div x-data="{ langTab: 'en' }" class="mb-6">
+            <div class="flex gap-2 mb-4 border-b">
+                <button type="button" @click="langTab = 'en'" :class="langTab === 'en' ? 'border-blue-500 text-blue-600' : 'border-transparent text-gray-500'" class="px-4 py-2 text-sm font-medium border-b-2 transition">English</button>
+                <button type="button" @click="langTab = 'th'" :class="langTab === 'th' ? 'border-blue-500 text-blue-600' : 'border-transparent text-gray-500'" class="px-4 py-2 text-sm font-medium border-b-2 transition">ไทย</button>
+            </div>
 
-        <div>
-            <label for="short_description" class="block text-sm font-medium text-gray-700 mb-1">Short Description</label>
-            <textarea name="short_description" id="short_description" rows="3"
-                      class="w-full px-4 py-2 border border-gray-300 rounded-lg text-sm focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none @error('short_description') border-red-500 @enderror">{{ old('short_description', $page->short_description) }}</textarea>
-            @error('short_description') <p class="text-red-500 text-xs mt-1">{{ $message }}</p> @enderror
-        </div>
+            {{-- English fields --}}
+            <div x-show="langTab === 'en'" class="space-y-4">
+                <div>
+                    <label for="title_en" class="block text-sm font-medium text-gray-700 mb-1">Title (EN) <span class="text-red-500">*</span></label>
+                    <input type="text" name="title[en]" id="title_en" value="{{ old('title.en', $page->getTranslation('title', 'en', false) ?? '') }}" required
+                           class="w-full px-4 py-2 border border-gray-300 rounded-lg text-sm focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none @error('title.en') border-red-500 @enderror">
+                    @error('title.en') <p class="text-red-500 text-xs mt-1">{{ $message }}</p> @enderror
+                </div>
 
-        <div>
-            <label for="content" class="block text-sm font-medium text-gray-700 mb-1">Content</label>
-            <textarea name="content" id="content" rows="10"
-                      class="w-full px-4 py-2 border border-gray-300 rounded-lg text-sm focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none @error('content') border-red-500 @enderror">{{ old('content', $page->content) }}</textarea>
-            @error('content') <p class="text-red-500 text-xs mt-1">{{ $message }}</p> @enderror
+                <div>
+                    <label for="short_description_en" class="block text-sm font-medium text-gray-700 mb-1">Short Description (EN)</label>
+                    <textarea name="short_description[en]" id="short_description_en" rows="3"
+                              class="w-full px-4 py-2 border border-gray-300 rounded-lg text-sm focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none @error('short_description.en') border-red-500 @enderror">{{ old('short_description.en', $page->getTranslation('short_description', 'en', false) ?? '') }}</textarea>
+                    @error('short_description.en') <p class="text-red-500 text-xs mt-1">{{ $message }}</p> @enderror
+                </div>
+
+                <div>
+                    <label for="content_en" class="block text-sm font-medium text-gray-700 mb-1">Content (EN)</label>
+                    <textarea name="content[en]" id="content_en" rows="10"
+                              class="w-full px-4 py-2 border border-gray-300 rounded-lg text-sm focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none @error('content.en') border-red-500 @enderror">{{ old('content.en', $page->getTranslation('content', 'en', false) ?? '') }}</textarea>
+                    @error('content.en') <p class="text-red-500 text-xs mt-1">{{ $message }}</p> @enderror
+                </div>
+            </div>
+
+            {{-- Thai fields --}}
+            <div x-show="langTab === 'th'" x-cloak class="space-y-4">
+                <div>
+                    <label for="title_th" class="block text-sm font-medium text-gray-700 mb-1">Title (TH)</label>
+                    <input type="text" name="title[th]" id="title_th" value="{{ old('title.th', $page->getTranslation('title', 'th', false) ?? '') }}"
+                           class="w-full px-4 py-2 border border-gray-300 rounded-lg text-sm focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none @error('title.th') border-red-500 @enderror">
+                    @error('title.th') <p class="text-red-500 text-xs mt-1">{{ $message }}</p> @enderror
+                </div>
+
+                <div>
+                    <label for="short_description_th" class="block text-sm font-medium text-gray-700 mb-1">Short Description (TH)</label>
+                    <textarea name="short_description[th]" id="short_description_th" rows="3"
+                              class="w-full px-4 py-2 border border-gray-300 rounded-lg text-sm focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none @error('short_description.th') border-red-500 @enderror">{{ old('short_description.th', $page->getTranslation('short_description', 'th', false) ?? '') }}</textarea>
+                    @error('short_description.th') <p class="text-red-500 text-xs mt-1">{{ $message }}</p> @enderror
+                </div>
+
+                <div>
+                    <label for="content_th" class="block text-sm font-medium text-gray-700 mb-1">Content (TH)</label>
+                    <textarea name="content[th]" id="content_th" rows="10"
+                              class="w-full px-4 py-2 border border-gray-300 rounded-lg text-sm focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none @error('content.th') border-red-500 @enderror">{{ old('content.th', $page->getTranslation('content', 'th', false) ?? '') }}</textarea>
+                    @error('content.th') <p class="text-red-500 text-xs mt-1">{{ $message }}</p> @enderror
+                </div>
+            </div>
         </div>
 
         {{-- Cover Image --}}
@@ -94,18 +129,43 @@
             <h3 class="text-sm font-semibold text-gray-800 mb-4">SEO Settings</h3>
 
             <div class="space-y-4">
-                <div>
-                    <label for="meta_title" class="block text-sm font-medium text-gray-700 mb-1">Meta Title</label>
-                    <input type="text" name="meta_title" id="meta_title" value="{{ old('meta_title', $page->meta_title) }}"
-                           class="w-full px-4 py-2 border border-gray-300 rounded-lg text-sm focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none @error('meta_title') border-red-500 @enderror">
-                    @error('meta_title') <p class="text-red-500 text-xs mt-1">{{ $message }}</p> @enderror
-                </div>
+                <div x-data="{ seoLangTab: 'en' }">
+                    <div class="flex gap-2 mb-4 border-b">
+                        <button type="button" @click="seoLangTab = 'en'" :class="seoLangTab === 'en' ? 'border-blue-500 text-blue-600' : 'border-transparent text-gray-500'" class="px-4 py-2 text-sm font-medium border-b-2 transition">English</button>
+                        <button type="button" @click="seoLangTab = 'th'" :class="seoLangTab === 'th' ? 'border-blue-500 text-blue-600' : 'border-transparent text-gray-500'" class="px-4 py-2 text-sm font-medium border-b-2 transition">ไทย</button>
+                    </div>
 
-                <div>
-                    <label for="meta_description" class="block text-sm font-medium text-gray-700 mb-1">Meta Description</label>
-                    <textarea name="meta_description" id="meta_description" rows="2"
-                              class="w-full px-4 py-2 border border-gray-300 rounded-lg text-sm focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none @error('meta_description') border-red-500 @enderror">{{ old('meta_description', $page->meta_description) }}</textarea>
-                    @error('meta_description') <p class="text-red-500 text-xs mt-1">{{ $message }}</p> @enderror
+                    <div x-show="seoLangTab === 'en'" class="space-y-4">
+                        <div>
+                            <label for="meta_title_en" class="block text-sm font-medium text-gray-700 mb-1">Meta Title (EN)</label>
+                            <input type="text" name="meta_title[en]" id="meta_title_en" value="{{ old('meta_title.en', $page->getTranslation('meta_title', 'en', false) ?? '') }}"
+                                   class="w-full px-4 py-2 border border-gray-300 rounded-lg text-sm focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none @error('meta_title.en') border-red-500 @enderror">
+                            @error('meta_title.en') <p class="text-red-500 text-xs mt-1">{{ $message }}</p> @enderror
+                        </div>
+
+                        <div>
+                            <label for="meta_description_en" class="block text-sm font-medium text-gray-700 mb-1">Meta Description (EN)</label>
+                            <textarea name="meta_description[en]" id="meta_description_en" rows="2"
+                                      class="w-full px-4 py-2 border border-gray-300 rounded-lg text-sm focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none @error('meta_description.en') border-red-500 @enderror">{{ old('meta_description.en', $page->getTranslation('meta_description', 'en', false) ?? '') }}</textarea>
+                            @error('meta_description.en') <p class="text-red-500 text-xs mt-1">{{ $message }}</p> @enderror
+                        </div>
+                    </div>
+
+                    <div x-show="seoLangTab === 'th'" x-cloak class="space-y-4">
+                        <div>
+                            <label for="meta_title_th" class="block text-sm font-medium text-gray-700 mb-1">Meta Title (TH)</label>
+                            <input type="text" name="meta_title[th]" id="meta_title_th" value="{{ old('meta_title.th', $page->getTranslation('meta_title', 'th', false) ?? '') }}"
+                                   class="w-full px-4 py-2 border border-gray-300 rounded-lg text-sm focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none @error('meta_title.th') border-red-500 @enderror">
+                            @error('meta_title.th') <p class="text-red-500 text-xs mt-1">{{ $message }}</p> @enderror
+                        </div>
+
+                        <div>
+                            <label for="meta_description_th" class="block text-sm font-medium text-gray-700 mb-1">Meta Description (TH)</label>
+                            <textarea name="meta_description[th]" id="meta_description_th" rows="2"
+                                      class="w-full px-4 py-2 border border-gray-300 rounded-lg text-sm focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none @error('meta_description.th') border-red-500 @enderror">{{ old('meta_description.th', $page->getTranslation('meta_description', 'th', false) ?? '') }}</textarea>
+                            @error('meta_description.th') <p class="text-red-500 text-xs mt-1">{{ $message }}</p> @enderror
+                        </div>
+                    </div>
                 </div>
 
                 <div>

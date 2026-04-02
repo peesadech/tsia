@@ -7,10 +7,13 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Support\Str;
+use Spatie\Translatable\HasTranslations;
 
 class Illustrator extends Model
 {
-    use HasFactory;
+    use HasFactory, HasTranslations;
+
+    public array $translatable = ['name', 'title', 'short_bio', 'full_bio'];
 
     protected $fillable = [
         'name',
@@ -40,7 +43,7 @@ class Illustrator extends Model
     {
         static::creating(function (Illustrator $illustrator) {
             if (empty($illustrator->slug)) {
-                $illustrator->slug = Str::slug($illustrator->name);
+                $illustrator->slug = Str::slug($illustrator->getTranslation('name', 'en'));
             }
         });
     }
