@@ -1,0 +1,34 @@
+{
+  "permissions": {
+    "allow": [
+      "WebFetch(domain:www.chaipat.or.th)",
+      "Bash(where composer:*)",
+      "Bash(composer --version)",
+      "Read(//c/Users/ADMINS/.config/herd/bin//**)",
+      "Read(//c/Users/ADMINS/AppData/Roaming/Herd//**)",
+      "Read(//c/Users/ADMINS/.config/herd//**)",
+      "Bash(/c/Users/ADMINS/.config/herd/bin/php82 --version)",
+      "Bash(\"/c/Users/ADMINS/.config/herd/bin/php82/php.exe\" --version)",
+      "Read(//d/myWork/sofin-eco/**)",
+      "Bash(\"/c/Users/ADMINS/.config/herd/bin/php82/php.exe\" /c/Users/ADMINS/.config/herd/bin/composer.phar create-project laravel/laravel tsia \"^11.0\" --prefer-dist)",
+      "Bash(\"/c/Users/ADMINS/.config/herd/bin/php82/php.exe\" /c/Users/ADMINS/.config/herd/bin/composer.phar create-project laravel/laravel tsia-temp \"^11.0\" --prefer-dist)",
+      "Read(//c/Users/ADMINS/AppData/Local/Temp/claude/d--myWork-sofin-eco-tsia/ce7dc988-3c7b-45a8-85bd-76a1f8dee79e/tasks/**)",
+      "Bash(cp -r \"d:/myWork/sofin-eco/tsia-temp/\"* \"d:/myWork/sofin-eco/tsia/\")",
+      "Bash(cp \"d:/myWork/sofin-eco/tsia-temp/.env\" \"d:/myWork/sofin-eco/tsia/.env\")",
+      "Bash(cp \"d:/myWork/sofin-eco/tsia-temp/.env.example\" \"d:/myWork/sofin-eco/tsia/.env.example\")",
+      "Bash(cp \"d:/myWork/sofin-eco/tsia-temp/.editorconfig\" \"d:/myWork/sofin-eco/tsia/.editorconfig\")",
+      "Bash(cp \"d:/myWork/sofin-eco/tsia-temp/.gitignore\" \"d:/myWork/sofin-eco/tsia/.gitignore\")",
+      "Bash(cp \"d:/myWork/sofin-eco/tsia-temp/.gitattributes\" \"d:/myWork/sofin-eco/tsia/.gitattributes\")",
+      "Bash(/c/Users/ADMINS/.config/herd/bin/php82/php.exe artisan:*)",
+      "Bash(/c/Users/ADMINS/.config/herd/bin/php82/php.exe /c/Users/ADMINS/.config/herd/bin/composer.phar install --prefer-dist)",
+      "Bash(/c/Users/ADMINS/.config/herd/bin/php82/php.exe -l app/Http/Controllers/Admin/IllustratorWorkController.php)",
+      "Bash(/c/Users/ADMINS/.config/herd/bin/php82/php.exe -l app/Http/Controllers/Admin/DashboardController.php)",
+      "Bash(/c/Users/ADMINS/.config/herd/bin/php82/php.exe -l app/Http/Controllers/Admin/SiteSettingController.php)",
+      "Bash(/c/Users/ADMINS/.config/herd/bin/php82/php.exe -l app/Http/Controllers/IllustratorController.php)",
+      "Bash(/c/Users/ADMINS/.config/herd/bin/php82/php.exe -l app/Http/Controllers/Admin/GalleryController.php)"
+    ],
+    "additionalDirectories": [
+      "d:\\myWork\\sofin-eco\\tsia-temp"
+    ]
+  }
+}
