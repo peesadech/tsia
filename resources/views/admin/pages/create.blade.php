@@ -18,7 +18,9 @@
                 <select name="type" id="type" required
                         class="w-full px-4 py-2 border border-gray-300 rounded-lg text-sm focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none @error('type') border-red-500 @enderror">
                     <option value="">Select Type</option>
+                    <option value="page" {{ old('type') === 'page' ? 'selected' : '' }}>Page</option>
                     <option value="about" {{ old('type') === 'about' ? 'selected' : '' }}>About</option>
+                    <option value="concept" {{ old('type') === 'concept' ? 'selected' : '' }}>Concept</option>
                     <option value="contact" {{ old('type') === 'contact' ? 'selected' : '' }}>Contact</option>
                     <option value="privacy" {{ old('type') === 'privacy' ? 'selected' : '' }}>Privacy</option>
                     <option value="terms" {{ old('type') === 'terms' ? 'selected' : '' }}>Terms</option>

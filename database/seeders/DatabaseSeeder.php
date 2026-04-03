@@ -19,6 +19,7 @@ class DatabaseSeeder extends Seeder
             IllustratorSeeder::class,
             IllustratorWorkSeeder::class,
             GallerySeeder::class,
+            CmsSeeder::class,
         ]);
     }
 }

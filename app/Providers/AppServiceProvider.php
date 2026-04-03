@@ -3,6 +3,7 @@
 namespace App\Providers;
 
 use App\Models\SiteSetting;
+use App\Models\SocialLink;
 use Illuminate\Support\Facades\View;
 use Illuminate\Support\ServiceProvider;
 
@@ -23,6 +24,7 @@ class AppServiceProvider extends ServiceProvider
     {
         try {
             View::share('siteSettings', SiteSetting::get());
+            View::share('socialLinks', SocialLink::active()->ordered()->get());
         } catch (\Exception $e) {
             // Table may not exist yet during migrations
         }

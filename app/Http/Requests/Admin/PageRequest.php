@@ -17,7 +17,7 @@ class PageRequest extends FormRequest
             'title' => ['required', 'array'],
             'title.en' => ['required', 'string', 'max:255'],
             'title.th' => ['nullable', 'string', 'max:255'],
-            'type' => ['required', 'in:page,about,concept'],
+            'type' => ['required', 'in:page,about,concept,contact,privacy,terms,custom'],
             'short_description' => ['nullable', 'array'],
             'short_description.en' => ['nullable', 'string', 'max:500'],
             'short_description.th' => ['nullable', 'string', 'max:500'],

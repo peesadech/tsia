@@ -5,8 +5,15 @@ multi language
 ผลงาน
 
 done 
-
+admin จัดการ cms
 หน้าแรก
 
 ref
+
+php82 artisan migrate
+
+php82 artisan db:generate-seeders
+ php82  artisan optimize:clear
+alias php82="/c/Users/ADMINS/.config/herd/bin/php82/php.exe"
+
 https://www.chaipat.or.th/

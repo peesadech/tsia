@@ -1,236 +1,249 @@
 @extends('public.layouts.app')
 
-@section('title', $siteSettings->meta_title ?? $siteSettings->site_name ?? 'TSIA - Home')
-@section('meta_description', $siteSettings->meta_description ?? 'Discover exceptional illustration art and creative talent.')
+@section('title', $siteSettings->meta_title ?? $siteSettings->site_name ?? 'TSIA')
 
 @section('content')
+{{-- ===================== SLIDER (Swiper.js) ===================== --}}
+@if($banners->isNotEmpty())
+<section class="mt-16">
+    <div class="swiper heroSwiper">
+        <div class="swiper-wrapper">
+            @foreach($banners as $banner)
+                <div class="swiper-slide relative">
+                    {{-- Desktop Image --}}
+                    @if($banner->desktop_image)
+                        <img src="{{ asset('storage/' . $banner->desktop_image) }}" alt="{{ $banner->title }}"
+                             class="w-full h-[400px] md:h-[500px] lg:h-[550px] object-cover hidden sm:block">
+                    @endif
+                    {{-- Mobile Image --}}
+                    @if($banner->mobile_image)
+                        <img src="{{ asset('storage/' . $banner->mobile_image) }}" alt="{{ $banner->title }}"
+                             class="w-full h-[350px] object-cover sm:hidden">
+                    @elseif($banner->desktop_image)
+                        <img src="{{ asset('storage/' . $banner->desktop_image) }}" alt="{{ $banner->title }}"
+                             class="w-full h-[350px] object-cover sm:hidden">
+                    @endif
 
-    {{-- Hero Banner / Carousel --}}
-    <section x-data="{
-        current: 0,
-        total: {{ count($banners) }},
-        autoplay: null,
-        init() {
-            if (this.total > 1) {
-                this.startAutoplay();
-            }
-        },
-        startAutoplay() {
-            this.autoplay = setInterval(() => { this.next() }, 5000);
-        },
-        stopAutoplay() {
-            clearInterval(this.autoplay);
-        },
-        next() {
-            this.current = (this.current + 1) % this.total;
-        },
-        goTo(index) {
-            this.current = index;
-            this.stopAutoplay();
-            this.startAutoplay();
-        }
-    }" class="relative h-screen min-h-[600px] overflow-hidden">
-
-        @foreach($banners as $index => $banner)
-            <div x-show="current === {{ $index }}"
-                 x-transition:enter="transition-opacity ease-out duration-1000"
-                 x-transition:enter-start="opacity-0"
-                 x-transition:enter-end="opacity-100"
-                 x-transition:leave="transition-opacity ease-in duration-700"
-                 x-transition:leave-start="opacity-100"
-                 x-transition:leave-end="opacity-0"
-                 class="absolute inset-0">
-
-                {{-- Background Image --}}
-                <div class="absolute inset-0">
-                    <img src="{{ Storage::url($banner->desktop_image) }}"
-                         alt="{{ $banner->title }}"
-                         class="w-full h-full object-cover"
-                         loading="{{ $index === 0 ? 'eager' : 'lazy' }}">
-                </div>
-
-                {{-- Overlay Gradient --}}
-                <div class="absolute inset-0 bg-gradient-to-r from-navy/90 via-navy/60 to-transparent"></div>
-                <div class="absolute inset-0 bg-gradient-to-t from-navy/80 via-transparent to-navy/30"></div>
-
-                {{-- Content --}}
-                <div class="relative h-full flex items-center">
-                    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full">
-                        <div class="max-w-2xl">
-                            <h1 x-show="current === {{ $index }}"
-                                x-transition:enter="transition ease-out duration-1000 delay-300"
-                                x-transition:enter-start="opacity-0 translate-y-8"
-                                x-transition:enter-end="opacity-100 translate-y-0"
-                                class="font-display text-4xl sm:text-5xl lg:text-7xl text-white font-bold leading-tight mb-6">
-                                {{ $banner->title }}
-                            </h1>
-                            @if($banner->subtitle)
-                                <p x-show="current === {{ $index }}"
-                                   x-transition:enter="transition ease-out duration-1000 delay-500"
-                                   x-transition:enter-start="opacity-0 translate-y-8"
-                                   x-transition:enter-end="opacity-100 translate-y-0"
-                                   class="text-lg sm:text-xl text-gray-300 mb-10 leading-relaxed">
-                                    {{ $banner->subtitle }}
-                                </p>
-                            @endif
-                            @if($banner->button_text && $banner->button_link)
-                                <div x-show="current === {{ $index }}"
-                                     x-transition:enter="transition ease-out duration-1000 delay-700"
-                                     x-transition:enter-start="opacity-0 translate-y-8"
-                                     x-transition:enter-end="opacity-100 translate-y-0">
-                                    <a href="{{ $banner->button_link }}"
-                                       class="inline-flex items-center px-8 py-4 bg-gold text-navy font-semibold text-sm uppercase tracking-wider rounded-sm hover:bg-gold-light transition-all duration-300 group">
-                                        {{ $banner->button_text }}
-                                        <svg class="w-4 h-4 ml-2 transform group-hover:translate-x-1 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"/>
-                                        </svg>
-                                    </a>
+                    {{-- Overlay Content --}}
+                    @if($banner->title || $banner->subtitle)
+                        <div class="absolute inset-0 bg-gradient-to-r from-navy/80 via-navy/50 to-transparent flex items-center">
+                            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full">
+                                <div class="max-w-xl">
+                                    @if($banner->title)
+                                        <h2 class="text-2xl md:text-4xl lg:text-5xl font-extrabold text-white leading-tight">{{ $banner->title }}</h2>
+                                    @endif
+                                    @if($banner->subtitle)
+                                        <p class="mt-3 text-base md:text-lg text-gray-200">{{ $banner->subtitle }}</p>
+                                    @endif
+                                    @if($banner->button_text && $banner->button_link)
+                                        <a href="{{ $banner->button_link }}" class="mt-6 inline-flex items-center px-6 py-3 bg-gold text-white font-semibold rounded-lg hover:bg-gold-dark transition shadow-lg shadow-gold/20">
+                                            {{ $banner->button_text }}
+                                        </a>
+                                    @endif
                                 </div>
-                            @endif
+                            </div>
                         </div>
-                    </div>
+                    @endif
                 </div>
-            </div>
-        @endforeach
+            @endforeach
+        </div>
 
-        {{-- Dots Navigation --}}
-        @if(count($banners) > 1)
-            <div class="absolute bottom-10 left-1/2 transform -translate-x-1/2 flex items-center space-x-3 z-10">
-                @foreach($banners as $index => $banner)
-                    <button @click="goTo({{ $index }})"
-                            :class="current === {{ $index }} ? 'bg-gold w-10' : 'bg-white/40 w-3 hover:bg-white/70'"
-                            class="h-3 rounded-full transition-all duration-500 focus:outline-none"
-                            aria-label="Go to slide {{ $index + 1 }}">
-                    </button>
-                @endforeach
-            </div>
+        @if($banners->count() > 1)
+            {{-- Navigation --}}
+            <div class="swiper-button-prev !text-white !w-10 !h-10 !rounded-full !bg-white/20 backdrop-blur-sm after:!text-sm hover:!bg-white/40 transition"></div>
+            <div class="swiper-button-next !text-white !w-10 !h-10 !rounded-full !bg-white/20 backdrop-blur-sm after:!text-sm hover:!bg-white/40 transition"></div>
+            {{-- Pagination --}}
+            <div class="swiper-pagination !bottom-4"></div>
         @endif
+    </div>
+</section>
 
-        {{-- Scroll Down Indicator --}}
-        <div class="absolute bottom-10 right-10 z-10 hidden lg:block">
-            <a href="#about" class="flex flex-col items-center text-white/50 hover:text-gold transition-colors duration-300">
-                <span class="text-xs uppercase tracking-widest mb-2 rotate-90 origin-center">Scroll</span>
-                <svg class="w-5 h-5 animate-bounce" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 14l-7 7m0 0l-7-7m7 7V3"/>
-                </svg>
+@push('styles')
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css">
+<style>
+    .heroSwiper .swiper-pagination-bullet { background: rgba(255,255,255,0.5); opacity: 1; width: 10px; height: 10px; }
+    .heroSwiper .swiper-pagination-bullet-active { background: var(--gold-color, #c8952a); width: 28px; border-radius: 5px; }
+</style>
+@endpush
+
+@push('scripts')
+<script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+<script>
+    document.addEventListener('DOMContentLoaded', function () {
+        new Swiper('.heroSwiper', {
+            loop: true,
+            speed: 600,
+            autoplay: { delay: 5000, disableOnInteraction: false },
+            effect: 'fade',
+            fadeEffect: { crossFade: true },
+            pagination: { el: '.swiper-pagination', clickable: true },
+            navigation: { nextEl: '.swiper-button-next', prevEl: '.swiper-button-prev' },
+        });
+    });
+</script>
+@endpush
+@endif
+
+{{-- ===================== PRICE TABLE ===================== --}}
+@if($priceCategories->isNotEmpty())
+<section class="py-16 bg-gray-50 fade-in-up">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        {{-- Title --}}
+        <div class="text-center mb-10">
+            <h2 class="text-2xl md:text-3xl font-bold text-navy">ตารางราคาวัสดุอุปกรณ์โซลาร์เซลล์</h2>
+            <p class="text-gray-500 mt-2">อัปเดตรายสัปดาห์ · {{ now()->locale('th')->translatedFormat('d M Y') }}</p>
+        </div>
+
+        {{-- Table --}}
+        <div class="bg-white rounded-2xl shadow-sm border border-gray-100 overflow-hidden">
+            <div class="overflow-x-auto">
+                <table class="w-full text-sm">
+                    <thead>
+                        <tr class="bg-navy text-white text-xs font-semibold uppercase tracking-wider">
+                            <th class="px-5 py-3.5 text-left">หมวดอุปกรณ์</th>
+                            <th class="px-4 py-3.5 text-left">รุ่น/รายละเอียด</th>
+                            <th class="px-4 py-3.5 text-center">ราคาประมาณ (บาท)</th>
+                            <th class="px-4 py-3.5 text-center hidden sm:table-cell">หน่วย</th>
+                            <th class="px-4 py-3.5 text-left hidden md:table-cell">หมายเหตุ</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach($priceCategories as $category)
+                            @foreach($category->activeItems as $index => $item)
+                                <tr class="border-b border-gray-100 hover:bg-blue-50/30 transition {{ $loop->parent->even ? 'bg-gray-50/50' : '' }}">
+                                    {{-- Category name: show only on first row, rowspan --}}
+                                    @if($index === 0)
+                                        <td class="px-5 py-3.5 font-bold text-navy align-top border-r border-gray-100"
+                                            rowspan="{{ $category->activeItems->count() }}">
+                                            <div class="flex items-center gap-2">
+                                                @if($category->activeItems->first()->image)
+                                                    <img src="{{ asset('storage/' . $category->activeItems->first()->image) }}" class="w-8 h-8 object-contain flex-shrink-0 hidden lg:block" alt="">
+                                                @endif
+                                                <span>{{ $category->name }}</span>
+                                            </div>
+                                        </td>
+                                    @endif
+
+                                    {{-- Description --}}
+                                    <td class="px-4 py-3.5 text-gray-700">{{ $item->short_description ?: $item->name }}</td>
+
+                                    {{-- Price --}}
+                                    <td class="px-4 py-3.5 text-center font-semibold text-navy tabular-nums whitespace-nowrap">
+                                        @if($item->max_price && $item->max_price > $item->min_price)
+                                            {{ number_format($item->min_price, 0) }} – {{ number_format($item->max_price, 0) }}
+                                        @elseif($item->min_price > 0)
+                                            {{ number_format($item->min_price, 0) }}
+                                        @else
+                                            —
+                                        @endif
+                                    </td>
+
+                                    {{-- Unit --}}
+                                    <td class="px-4 py-3.5 text-center text-gray-500 hidden sm:table-cell">{{ $item->unit ?: '—' }}</td>
+
+                                    {{-- Note --}}
+                                    <td class="px-4 py-3.5 text-gray-500 hidden md:table-cell">{{ $item->note ?: '' }}</td>
+                                </tr>
+                            @endforeach
+                        @endforeach
+                    </tbody>
+                </table>
+            </div>
+
+            {{-- Footnotes --}}
+            <div class="px-5 py-4 border-t border-gray-100 bg-gray-50/50 text-xs text-gray-400 space-y-1">
+                <p>* ราคาเป็นราคาคาดการณ์โดยประมาณ (กรุณาตรวจสอบราคาการจริงก่อนสั่งซื้อ)</p>
+            </div>
+        </div>
+
+        <div class="text-center mt-6">
+            <a href="{{ route('prices', app()->getLocale()) }}" class="inline-flex items-center gap-2 px-6 py-3 border border-navy/20 text-navy font-semibold rounded-lg hover:bg-navy hover:text-white transition">
+                ดูราคาทั้งหมด &rarr;
             </a>
         </div>
-    </section>
+    </div>
+</section>
+@endif
 
-    {{-- About Section --}}
-    <section id="about" class="py-24 lg:py-32 bg-white">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="grid grid-cols-1 lg:grid-cols-2 gap-16 lg:gap-24 items-center">
-
-                {{-- Text Content --}}
-                <div class="fade-in-up">
-                    <span class="inline-block text-gold text-sm font-semibold uppercase tracking-widest mb-4">Discover</span>
-                    <h2 class="font-display text-4xl lg:text-5xl text-navy font-bold leading-tight mb-8">
-                        {{ __('public.about_section_title') }}
-                    </h2>
-                    @if($about && $about->short_description)
-                        <p class="text-gray-600 text-lg leading-relaxed mb-10">
-                            {{ $about->short_description }}
-                        </p>
-                    @else
-                        <p class="text-gray-600 text-lg leading-relaxed mb-10">
-                            A curated exhibition celebrating the finest contemporary illustration, where creativity meets artistic mastery.
-                        </p>
-                    @endif
-                    <a href="{{ route('about', app()->getLocale()) }}"
-                       class="inline-flex items-center text-navy font-semibold text-sm uppercase tracking-wider hover:text-gold transition-colors duration-300 group">
-                        <span class="border-b-2 border-gold pb-1">{{ __('public.learn_more') }}</span>
-                        <svg class="w-4 h-4 ml-3 transform group-hover:translate-x-2 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"/>
-                        </svg>
-                    </a>
-                </div>
-
-                {{-- Decorative Image --}}
-                <div class="fade-in-up relative">
-                    <div class="aspect-[4/5] bg-gray-100 rounded-sm overflow-hidden">
-                        @if($about && $about->cover_image)
-                            <img src="{{ Storage::url($about->cover_image) }}"
-                                 alt="About the Showcase"
-                                 class="w-full h-full object-cover">
+{{-- ===================== NEWS ===================== --}}
+@if($latestPosts->isNotEmpty())
+<section class="py-16 fade-in-up">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex items-center justify-between mb-10">
+            <div>
+                <h2 class="text-2xl font-bold text-navy">Industry Insights & Updates</h2>
+                <p class="text-gray-500 mt-1">Stay ahead with the latest regulatory changes and technical advancements.</p>
+            </div>
+            <a href="{{ route('news.index', app()->getLocale()) }}" class="hidden sm:inline-flex items-center text-gold font-semibold hover:underline">View All News &rarr;</a>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            @foreach($latestPosts as $post)
+                <a href="{{ route('news.show', [app()->getLocale(), $post->slug]) }}" class="group block bg-white rounded-2xl shadow-sm border border-gray-100 overflow-hidden hover:shadow-lg hover:-translate-y-1 transition-all duration-300">
+                    <div class="h-48 bg-gray-100 overflow-hidden">
+                        @if($post->featured_image)
+                            <img src="{{ $post->featured_image_url }}" alt="{{ $post->title }}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
                         @else
-                            <div class="w-full h-full bg-gradient-to-br from-navy/5 to-gold/10 flex items-center justify-center">
-                                <svg class="w-24 h-24 text-gold/30" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"/>
-                                </svg>
-                            </div>
+                            <div class="w-full h-full bg-gradient-to-br from-navy/10 to-gold/10 flex items-center justify-center"><svg class="w-10 h-10 text-gray-200" fill="none" stroke="currentColor" stroke-width="1" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 7.5h1.5m-1.5 3h1.5m-7.5 3h7.5m-7.5 3h7.5m3-9h3.375c.621 0 1.125.504 1.125 1.125V18a2.25 2.25 0 01-2.25 2.25M16.5 7.5V4.875c0-.621-.504-1.125-1.125-1.125H4.125C3.504 3.75 3 4.254 3 4.875V18a2.25 2.25 0 002.25 2.25h13.5"/></svg></div>
                         @endif
                     </div>
-                    {{-- Decorative accent --}}
-                    <div class="absolute -bottom-6 -right-6 w-48 h-48 border-2 border-gold/20 rounded-sm -z-10"></div>
-                    <div class="absolute -top-6 -left-6 w-24 h-24 bg-gold/10 rounded-sm -z-10"></div>
-                </div>
-            </div>
+                    <div class="p-5">
+                        @if($post->category)<span class="inline-block px-2 py-0.5 bg-gold/10 text-gold text-[10px] font-bold uppercase rounded mb-2">{{ $post->category->name }}</span>@endif
+                        <h3 class="text-base font-bold text-navy group-hover:text-gold transition line-clamp-2">{{ $post->title }}</h3>
+                        @if($post->summary)<p class="text-sm text-gray-500 mt-2 line-clamp-2">{{ $post->summary }}</p>@endif
+                        <p class="text-xs text-gray-400 mt-3">{{ $post->published_at?->format('d M Y') }}</p>
+                    </div>
+                </a>
+            @endforeach
         </div>
-    </section>
-
-    {{-- Featured Illustrators --}}
-    @if(isset($illustrators) && $illustrators->count())
-        <section class="py-24 lg:py-32 bg-gray-50">
-            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-
-                {{-- Section Header --}}
-                <div class="text-center mb-16 fade-in-up">
-                    <span class="inline-block text-gold text-sm font-semibold uppercase tracking-widest mb-4">Featured Artists</span>
-                    <h2 class="font-display text-4xl lg:text-5xl text-navy font-bold">
-                        {{ __('public.featured_illustrators') }}
-                    </h2>
-                    <div class="w-20 h-1 bg-gold mx-auto mt-8"></div>
-                </div>
-
-                {{-- Illustrator Grid --}}
-                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
-                    @foreach($illustrators as $illustrator)
-                        <div class="fade-in-up">
-                            <x-illustrator-card :illustrator="$illustrator" />
-                        </div>
-                    @endforeach
-                </div>
-
-                {{-- View All Link --}}
-                <div class="text-center mt-16 fade-in-up">
-                    <a href="{{ route('illustrators.index', app()->getLocale()) }}"
-                       class="inline-flex items-center px-10 py-4 border-2 border-navy text-navy font-semibold text-sm uppercase tracking-wider rounded-sm hover:bg-navy hover:text-white transition-all duration-300 group">
-                        {{ __('public.view_all') }}
-                        <svg class="w-4 h-4 ml-2 transform group-hover:translate-x-1 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"/>
-                        </svg>
-                    </a>
-                </div>
-            </div>
-        </section>
-    @endif
-
-    {{-- Call to Action --}}
-    <section class="relative py-24 lg:py-32 overflow-hidden">
-        {{-- Background --}}
-        <div class="absolute inset-0 bg-gradient-to-r from-navy via-navy-light to-navy"></div>
-        <div class="absolute inset-0 opacity-10">
-            <div class="absolute top-0 left-0 w-96 h-96 bg-gold rounded-full blur-3xl -translate-x-1/2 -translate-y-1/2"></div>
-            <div class="absolute bottom-0 right-0 w-96 h-96 bg-gold rounded-full blur-3xl translate-x-1/2 translate-y-1/2"></div>
+        <div class="mt-8 text-center sm:hidden">
+            <a href="{{ route('news.index', app()->getLocale()) }}" class="text-gold font-semibold">View All News &rarr;</a>
         </div>
+    </div>
+</section>
+@endif
 
-        {{-- Content --}}
-        <div class="relative max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center fade-in-up">
-            <h2 class="font-display text-4xl lg:text-6xl text-white font-bold mb-6">
-                {{ __('public.explore_collection') }}
-            </h2>
-            <p class="text-gray-400 text-lg mb-12 max-w-2xl mx-auto leading-relaxed">
-                {{ __('public.explore_description') }}
-            </p>
-            <a href="{{ route('illustrators.index', app()->getLocale()) }}"
-               class="inline-flex items-center px-10 py-4 bg-gold text-navy font-semibold text-sm uppercase tracking-wider rounded-sm hover:bg-gold-light transition-all duration-300 group">
-                {{ __('public.explore_now') }}
-                <svg class="w-4 h-4 ml-2 transform group-hover:translate-x-1 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"/>
-                </svg>
-            </a>
+{{-- ===================== PERSONNEL ===================== --}}
+@if($featuredPersonnel->isNotEmpty())
+<section class="py-16 bg-gray-50 fade-in-up">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center mb-10">
+            <h2 class="text-2xl font-bold text-navy">Our Leadership</h2>
+            <p class="text-gray-500 mt-1">Meet the team driving Thailand's solar energy standards.</p>
         </div>
-    </section>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+            @foreach($featuredPersonnel as $person)
+                <div class="bg-white rounded-2xl shadow-sm border border-gray-100 p-6 text-center hover:shadow-lg transition-shadow">
+                    <div class="w-24 h-24 mx-auto rounded-full overflow-hidden bg-gray-100 ring-4 ring-white shadow-md mb-4">
+                        @if($person->image)
+                            <img src="{{ asset('storage/' . $person->image) }}" alt="{{ $person->name }}" class="w-full h-full object-cover">
+                        @else
+                            <div class="w-full h-full bg-gradient-to-br from-navy-light to-navy flex items-center justify-center"><span class="text-xl font-bold text-white">{{ $person->initials }}</span></div>
+                        @endif
+                    </div>
+                    <h3 class="font-bold text-navy">{{ $person->name }}</h3>
+                    @if($person->display_position)<p class="text-sm text-gold font-medium mt-1">{{ $person->display_position }}</p>@endif
+                    @if($person->department)<p class="text-xs text-gray-400 mt-1">{{ $person->department->name }}</p>@endif
+                </div>
+            @endforeach
+        </div>
+        <div class="text-center mt-8">
+            <a href="{{ route('personnel', app()->getLocale()) }}" class="inline-flex items-center px-6 py-3 border border-navy/20 text-navy font-semibold rounded-lg hover:bg-navy hover:text-white transition">View Full Team</a>
+        </div>
+    </div>
+</section>
+@endif
 
+{{-- ===================== CTA ===================== --}}
+<section class="py-20 bg-gradient-to-r from-navy via-navy-light to-navy text-center fade-in-up">
+    <div class="max-w-3xl mx-auto px-4">
+        <h2 class="text-3xl md:text-4xl font-bold text-white">Ready to lead the solar revolution?</h2>
+        <p class="mt-4 text-lg text-gray-300 max-w-xl mx-auto">Join us today and gain access to industry-leading resources, certifications, and networking.</p>
+        <div class="mt-8 flex flex-wrap justify-center gap-4">
+            @if($siteSettings->show_member_register ?? true)
+                <a href="{{ route('membership.register', app()->getLocale()) }}" class="px-8 py-3.5 bg-gold text-white font-bold rounded-lg hover:bg-gold-dark transition shadow-lg shadow-gold/20">Apply for Membership</a>
+            @endif
+            <a href="{{ route('about', app()->getLocale()) }}" class="px-8 py-3.5 border border-white/30 text-white font-semibold rounded-lg hover:bg-white/10 transition">Inquire Information</a>
+        </div>
+    </div>
+</section>
 @endsection

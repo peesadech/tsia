@@ -5,7 +5,9 @@ namespace App\Http\Controllers\Admin;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\Admin\BannerRequest;
 use App\Models\Banner;
+use Illuminate\Http\JsonResponse;
 use Illuminate\Http\RedirectResponse;
+use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\View\View;
 
@@ -13,7 +15,7 @@ class BannerController extends Controller
 {
     public function index(): View
     {
-        $banners = Banner::latest()->paginate(15);
+        $banners = Banner::ordered()->paginate(30);
 
         return view('admin.banners.index', compact('banners'));
     }
@@ -87,5 +89,29 @@ class BannerController extends Controller
         return redirect()
             ->route('admin.banners.index')
             ->with('success', 'Banner deleted successfully.');
+    }
+
+    public function toggle(Banner $banner): JsonResponse
+    {
+        $banner->update(['status' => !$banner->status]);
+
+        return response()->json([
+            'success' => true,
+            'status' => $banner->status,
+        ]);
+    }
+
+    public function reorder(Request $request): JsonResponse
+    {
+        $request->validate([
+            'items' => ['required', 'array'],
+            'items.*' => ['integer', 'exists:banners,id'],
+        ]);
+
+        foreach ($request->items as $index => $id) {
+            Banner::where('id', $id)->update(['sort_order' => $index]);
+        }
+
+        return response()->json(['success' => true]);
     }
 }
